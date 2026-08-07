@@ -1,1 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to AI — Class 11, Unit 1 notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1F4F6;
+    --card:#FFFFFF;
+    --ink:#16232B;
+    --ink-soft:#4C5A62;
+    --indigo:#29456F;
+    --teal:#12766B;
+    --amber:#C9821E;
+    --coral:#B24B29;
+    --line:#DBE1E5;
+    --line-strong:#B9C2C8;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.65;
+  }
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif; margin:0; letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:var(--indigo);}
 
+  /* ---------- shell layout ---------- */
+  .shell{
+    display:grid;
+    grid-template-columns:220px 1fr;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  @media (max-width:860px){
+    .shell{grid-template-columns:1fr;}
+  }
+
+  /* ---------- sidebar / index tabs ---------- */
+  .sidebar{
+    position:sticky;
+    top:0;
+    align-self:start;
+    height:100vh;
+    padding:32px 12px 32px 28px;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+  }
+  @media (max-width:860px){
+    .sidebar{position:static; height:auto; padding:20px 20px 0; flex-direction:row; flex-wrap:wrap; gap:8px;}
+  }
+  .sidebar-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:14px;
+  }
+  @media (max-width:860px){ .sidebar-title{width:100%;} }
+  .tab{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    padding:9px 10px;
+    border-radius:4px;
+    text-decoration:none;
+    color:var(--ink-soft);
+    font-size:14px;
+    border-left:2px solid transparent;
+    transition:background .15s, color .15s, border-color .15s;
+  }
+  .tab:hover{background:rgba(41,69,111,0.06); color:var(--indigo);}
+  .tab.active{color:var(--indigo); border-left-color:var(--indigo); background:rgba(41,69,111,0.07); font-weight:500;}
+  .tab .num{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--line-strong); min-width:18px;}
+  .tab.active .num{color:var(--indigo);}
+
+  /* ---------- main column ---------- */
+  main{padding:48px 40px 80px;}
+  @media (max-width:860px){ main{padding:32px 20px 60px;} }
+
+  .hero{
+    padding-bottom:36px;
+    margin-bottom:44px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin-bottom:12px;
+  }
+  .hero h1{font-size:clamp(30px,4vw,42px); font-weight:700; color:var(--ink); max-width:14ch;}
+  .hero p{max-width:56ch; color:var(--ink-soft); font-size:16px; margin-top:14px;}
+
+  section.entry{
+    margin-bottom:64px;
+    scroll-margin-top:24px;
+  }
+  .entry-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:18px;
+  }
+  .entry-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--line-strong);
+    border:1px solid var(--line-strong);
+    border-radius:4px;
+    padding:2px 7px;
+  }
+  .entry-head h2{font-size:24px; color:var(--indigo);}
+
+  .entry p{font-size:16px; color:var(--ink); max-width:70ch;}
+  .entry p.lead{color:var(--ink-soft); font-size:16px;}
+
+  /* ---------- sticky-note key term ---------- */
+  .term{
+    background:#FCEFD9;
+    border:1px solid #E9C883;
+    border-radius:2px;
+    padding:16px 18px;
+    max-width:480px;
+    margin:20px 0;
+    position:relative;
+    transform:rotate(-0.6deg);
+    box-shadow:0 1px 0 rgba(0,0,0,0.03);
+  }
+  .term::before{
+    content:"key term";
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--amber);
+    margin-bottom:6px;
+  }
+  .term strong{color:var(--ink); font-family:'Space Grotesk', sans-serif; font-weight:600;}
+  .term span{color:var(--ink-soft); display:block; margin-top:4px; font-size:14.5px;}
+
+  /* ---------- domain / card grid ---------- */
+  .grid3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin:22px 0;
+  }
+  @media (max-width:700px){ .grid3{grid-template-columns:1fr;} }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:18px 18px 20px;
+  }
+  .card .tag{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    padding:2px 8px;
+    border-radius:20px;
+    margin-bottom:10px;
+  }
+  .card h3{font-size:16px; margin-bottom:6px;}
+  .card p{font-size:14px; color:var(--ink-soft); margin:0;}
+  .tag.teal{background:#DDF0EC; color:var(--teal);}
+  .tag.indigo{background:#E3E9F1; color:var(--indigo);}
+  .tag.coral{background:#F5E2DA; color:var(--coral);}
+
+  /* ---------- concentric circle diagram ---------- */
+  .circles-wrap{
+    display:flex;
+    align-items:center;
+    gap:32px;
+    flex-wrap:wrap;
+    margin:24px 0;
+  }
+  .circles-legend{display:flex; flex-direction:column; gap:10px; font-size:14px;}
+  .circles-legend .row{display:flex; align-items:center; gap:10px;}
+  .circles-legend .dot{width:11px; height:11px; border-radius:50%; flex-shrink:0;}
+  .circles-legend b{font-family:'Space Grotesk', sans-serif; font-weight:600;}
+  .circles-legend .sub{color:var(--ink-soft); font-size:13px;}
+
+  /* ---------- applications list ---------- */
+  .app-list{list-style:none; padding:0; margin:20px 0; display:grid; grid-template-columns:1fr 1fr; gap:10px 24px;}
+  @media (max-width:600px){ .app-list{grid-template-columns:1fr;} }
+  .app-list li{
+    display:flex;
+    gap:10px;
+    font-size:14.5px;
+    padding:10px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .app-list b{color:var(--ink); font-weight:600; flex-shrink:0;}
+  .app-list span{color:var(--ink-soft);}
+
+  /* ---------- comparison table ---------- */
+  table{width:100%; border-collapse:collapse; margin:20px 0; font-size:14.5px;}
+  th,td{text-align:left; padding:10px 14px; border-bottom:1px solid var(--line);}
+  th{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); font-weight:500;}
+  td:first-child{color:var(--ink-soft); width:26%;}
+  tr td:nth-child(2){color:var(--indigo);}
+  tr td:nth-child(3){color:var(--teal);}
+
+  /* ---------- check yourself ---------- */
+  details.check{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:12px 16px;
+    margin:20px 0;
+    max-width:70ch;
+  }
+  details.check summary{
+    cursor:pointer;
+    font-weight:500;
+    color:var(--indigo);
+    font-size:14.5px;
+    list-style:none;
+  }
+  details.check summary::-webkit-details-marker{display:none;}
+  details.check summary::before{content:"→ "; color:var(--amber);}
+  details.check[open] summary::before{content:"↓ ";}
+  details.check .answer{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); color:var(--ink-soft); font-size:14.5px;}
+
+  /* ---------- ethics warning strip ---------- */
+  .ethic-row{
+    display:flex;
+    gap:14px;
+    padding:14px 16px;
+    border-left:3px solid var(--coral);
+    background:#FBEFEA;
+    border-radius:0 6px 6px 0;
+    margin-bottom:10px;
+  }
+  .ethic-row b{display:block; font-family:'Space Grotesk', sans-serif; font-size:14.5px; margin-bottom:2px;}
+  .ethic-row p{margin:0; font-size:14px; color:var(--ink-soft);}
+
+  /* ---------- glossary ---------- */
+  .glossary{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px 28px;
+    margin-top:18px;
+  }
+  @media (max-width:700px){ .glossary{grid-template-columns:1fr;} }
+  .glossary .g-item{border-top:1px solid var(--line); padding-top:10px;}
+  .glossary dt{font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--indigo); margin-bottom:3px;}
+  .glossary dd{margin:0; font-size:14px; color:var(--ink-soft);}
+
+  footer{
+    padding:30px 40px 60px;
+    color:var(--ink-soft);
+    font-size:13px;
+    border-top:1px solid var(--line);
+    max-width:1180px;
+    margin:0 auto;
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <nav class="sidebar">
+    <div class="sidebar-title">Unit 1 index</div>
+    <a class="tab" href="#s1"><span class="num">01</span>What is AI?</a>
+    <a class="tab" href="#s2"><span class="num">02</span>AI, ML &amp; DL</a>
+    <a class="tab" href="#s3"><span class="num">03</span>Domains of AI</a>
+    <a class="tab" href="#s4"><span class="num">04</span>AI in everyday life</a>
+    <a class="tab" href="#s5"><span class="num">05</span>Human vs machine</a>
+    <a class="tab" href="#s6"><span class="num">06</span>AI ethics</a>
+    <a class="tab" href="#s7"><span class="num">07</span>Glossary</a>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Class 11 · Artificial intelligence · Unit 1</div>
+      <h1>Introduction to AI</h1>
+      <p>Study notes covering the seven ideas you need before anything else in this subject makes sense — what AI actually is, how it relates to machine learning, where it shows up in daily life, and how to think about it responsibly.</p>
+    </div>
+
+    <!-- 01 -->
+    <section class="entry" id="s1">
+      <div class="entry-head"><span class="entry-num">01</span><h2>What is Artificial Intelligence?</h2></div>
+      <p class="lead">Artificial intelligence is the branch of computer science concerned with building machines and software that can perform tasks which would normally require human intelligence — understanding language, recognising images, making decisions, or spotting patterns.</p>
+      <p>The important word is <em>intelligence</em>, not <em>automation</em>. A washing machine follows a fixed set of steps — that's automation. A spam filter reads a new email it has never seen before and decides, on its own judgement, whether it looks suspicious — that's a small piece of intelligence.</p>
+      <div class="term">
+        <strong>Intelligence</strong>
+        <span>The ability to perceive information, reason about it, learn from experience, and use that to act toward a goal.</span>
+      </div>
+      <details class="check">
+        <summary>Check yourself: sorting a list of 1,000 numbers vs. recognising your friend's face in a blurry photo — which needs "AI" to do well?</summary>
+        <div class="answer">Sorting numbers is a fixed, well-defined procedure — a normal program handles it perfectly with no learning involved. Recognising a face despite bad lighting, an odd angle, or years of change is the kind of fuzzy, pattern-based judgement that needs AI.</div>
+      </details>
+    </section>
+
+    <!-- 02 -->
+    <section class="entry" id="s2">
+      <div class="entry-head"><span class="entry-num">02</span><h2>AI, machine learning and deep learning</h2></div>
+      <p class="lead">These three terms get used interchangeably, but they aren't the same thing — each one sits inside the one before it.</p>
+      <div class="circles-wrap">
+        <svg width="230" height="230" viewBox="0 0 230 230" role="img" aria-label="Three nested circles showing AI containing machine learning containing deep learning">
+          <circle cx="115" cy="115" r="110" fill="#E3E9F1" stroke="#29456F" stroke-width="1"/>
+          <circle cx="105" cy="122" r="72" fill="#DDF0EC" stroke="#12766B" stroke-width="1"/>
+          <circle cx="98" cy="130" r="36" fill="#C9821E" fill-opacity="0.18" stroke="#C9821E" stroke-width="1"/>
+          <text x="115" y="38" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#29456F">AI</text>
+          <text x="90" y="70" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#12766B">ML</text>
+          <text x="98" y="132" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8a5c14">DL</text>
+        </svg>
+        <div class="circles-legend">
+          <div class="row"><span class="dot" style="background:#29456F"></span><b>Artificial intelligence</b></div>
+          <div class="sub">The broad goal — any machine behaving intelligently, by any method.</div>
+          <div class="row"><span class="dot" style="background:#12766B"></span><b>Machine learning</b></div>
+          <div class="sub">One way to reach that goal — the machine learns rules from data instead of being told the rules.</div>
+          <div class="row"><span class="dot" style="background:#C9821E"></span><b>Deep learning</b></div>
+          <div class="sub">A way of doing machine learning using layered "neural networks", good at messy data like images and speech.</div>
+        </div>
+      </div>
+      <p>So every deep learning system is machine learning, and every machine learning system is AI — but not every AI system uses machine learning. A chess program that checks every possible move ahead of time is AI without any learning at all.</p>
+    </section>
+
+    <!-- 03 -->
+    <section class="entry" id="s3">
+      <div class="entry-head"><span class="entry-num">03</span><h2>The three domains of AI</h2></div>
+      <p class="lead">Most AI applications you'll study this year fall into one of three domains, based on what kind of input the machine is making sense of.</p>
+      <div class="grid3">
+        <div class="card">
+          <span class="tag teal">data science</span>
+          <h3>Finding patterns in numbers</h3>
+          <p>Studies large sets of structured data to spot trends and make predictions — like forecasting sales or detecting fraud.</p>
+        </div>
+        <div class="card">
+          <span class="tag coral">computer vision</span>
+          <h3>Making sense of images</h3>
+          <p>Gives machines the ability to interpret photos and video — reading a face, a handwritten digit, or a road sign.</p>
+        </div>
+        <div class="card">
+          <span class="tag indigo">natural language processing</span>
+          <h3>Understanding language</h3>
+          <p>Lets machines read, understand, and generate human language — text or speech — like a chatbot or a translator.</p>
+        </div>
+      </div>
+      <details class="check">
+        <summary>Check yourself: which domain would a self-checkout kiosk that identifies fruit by scanning it belong to?</summary>
+        <div class="answer">Computer vision — it's interpreting an image (the fruit) to identify what it is.</div>
+      </details>
+    </section>
+
+    <!-- 04 -->
+    <section class="entry" id="s4">
+      <div class="entry-head"><span class="entry-num">04</span><h2>AI in everyday life</h2></div>
+      <p class="lead">You already use AI dozens of times a day, usually without noticing it.</p>
+      <ul class="app-list">
+        <li><b>Recommendations</b><span>Netflix, YouTube and Spotify predicting what you'll want to watch or hear next</span></li>
+        <li><b>Face unlock</b><span>Your phone recognising your face to unlock instead of a password</span></li>
+        <li><b>Voice assistants</b><span>Siri, Alexa and Google Assistant understanding and replying to spoken requests</span></li>
+        <li><b>Maps &amp; navigation</b><span>Predicting traffic and the fastest route in real time</span></li>
+        <li><b>Translation</b><span>Google Translate converting text between languages instantly</span></li>
+        <li><b>Spam &amp; fraud filters</b><span>Email and banking apps flagging suspicious activity automatically</span></li>
+        <li><b>Autocorrect &amp; autocomplete</b><span>Your keyboard predicting the next word as you type</span></li>
+        <li><b>Medical imaging</b><span>Software flagging possible tumours in X-rays for a doctor to review</span></li>
+      </ul>
+    </section>
+
+    <!-- 05 -->
+    <section class="entry" id="s5">
+      <div class="entry-head"><span class="entry-num">05</span><h2>Human intelligence vs. machine intelligence</h2></div>
+      <p class="lead">AI is powerful, but it isn't intelligent the way a person is. Comparing the two is a common exam question.</p>
+      <table>
+        <tr><th>Ability</th><th>Human intelligence</th><th>Machine intelligence</th></tr>
+        <tr><td>Learning</td><td>Slow, from little data</td><td>Needs large amounts of data</td></tr>
+        <tr><td>Speed</td><td>Limited by biology</td><td>Extremely fast at fixed tasks</td></tr>
+        <tr><td>Creativity &amp; common sense</td><td>Strong, flexible across situations</td><td>Weak outside its trained task</td></tr>
+        <tr><td>Emotion &amp; empathy</td><td>Genuine</td><td>Simulated, not felt</td></tr>
+        <tr><td>Consistency</td><td>Affected by fatigue, mood</td><td>Same performance every time</td></tr>
+      </table>
+      <p>This is also where the three theoretical categories of AI come from:</p>
+      <div class="term">
+        <strong>Narrow, general &amp; super AI</strong>
+        <span><b>Narrow AI</b> does one task well (all AI that exists today). <b>General AI</b> would match human intelligence across any task (hypothetical). <b>Super AI</b> would exceed human intelligence entirely (hypothetical).</span>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="entry" id="s6">
+      <div class="entry-head"><span class="entry-num">06</span><h2>AI ethics — using it responsibly</h2></div>
+      <p class="lead">Because AI systems learn from data and make decisions that affect people, they can go wrong in ways a normal program can't. Four issues come up repeatedly:</p>
+      <div class="ethic-row">
+        <div><b>Bias</b><p>If the training data reflects existing inequalities, the AI's decisions will repeat them — e.g. a hiring tool trained mostly on past male hires favouring men.</p></div>
+      </div>
+      <div class="ethic-row">
+        <div><b>Privacy</b><p>Face recognition and tracking tools can collect personal data without people fully realising it.</p></div>
+      </div>
+      <div class="ethic-row">
+        <div><b>Misinformation</b><p>AI can generate convincing fake text, images, audio and video ("deepfakes") that are hard to tell from real ones.</p></div>
+      </div>
+      <div class="ethic-row">
+        <div><b>Human oversight</b><p>AI should support human decisions in important matters (medicine, law, hiring) — not replace human judgement entirely.</p></div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="entry" id="s7">
+      <div class="entry-head"><span class="entry-num">07</span><h2>Glossary — quick recap</h2></div>
+      <dl class="glossary">
+        <div class="g-item"><dt>Artificial intelligence</dt><dd>Machines performing tasks that normally need human intelligence.</dd></div>
+        <div class="g-item"><dt>Machine learning</dt><dd>A machine learning rules from data instead of being explicitly programmed.</dd></div>
+        <div class="g-item"><dt>Deep learning</dt><dd>Machine learning using layered neural networks, strong on images and speech.</dd></div>
+        <div class="g-item"><dt>Data science</dt><dd>Finding patterns and predictions in large sets of data.</dd></div>
+        <div class="g-item"><dt>Computer vision</dt><dd>Enabling machines to interpret images and video.</dd></div>
+        <div class="g-item"><dt>Natural language processing</dt><dd>Enabling machines to understand and generate human language.</dd></div>
+        <div class="g-item"><dt>Narrow AI</dt><dd>AI that performs one specific task — everything that exists today.</dd></div>
+        <div class="g-item"><dt>Bias (in AI)</dt><dd>Unfair outcomes caused by skewed or unrepresentative training data.</dd></div>
+      </dl>
+    </section>
+
+  </main>
+</div>
+
+<footer>Class 11 · Artificial Intelligence · Unit 1 notes — share freely with students.</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const sections = document.querySelectorAll('section.entry');
+  const map = new Map();
+  tabs.forEach(t => map.set(t.getAttribute('href').slice(1), t));
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      const tab = map.get(e.target.id);
+      if (!tab) return;
+      if (e.isIntersecting) {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => obs.observe(s));
+</script>
+
+</body>
+</html>
